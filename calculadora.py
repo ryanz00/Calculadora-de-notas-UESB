@@ -1,7 +1,7 @@
 def calcular_prova_final(media_parcial):
-    """
-    Calcula a nota necessária na prova final baseada nos pesos 7 e 3.
-    """
+    
+    #Calcula a nota necessária na prova final baseada nos pesos 7 e 3 da UESB. A função retorna uma mensagem indicando se o aluno já está aprovado, se precisa de uma nota específica ou se não tem chance de aprovação.
+    
     if media_parcial >= 7.0:
         return "Você já está aprovado direto por média!"
 
