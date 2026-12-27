@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Notas UESB</title>
+    <style>
+        /* Importando uma fonte estilo máquina de escrever / retro */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-main: #fdf6e2; /* Creme de fundo */
+            --accent-yellow: #f5c445; /* Amarelo do card principal */
+            --accent-pink: #ffb8f1; /* Rosa do card secundário */
+            --border-color: #000000;
+            --border-width: 3px;
+            --shadow-offset: 8px;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Space Mono', monospace;
+            background-color: #79c2ef; /* Azul de fundo */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Container centralizado */
+        .window {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--bg-main);
+            border: var(--border-width) solid var(--border-color);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--border-color);
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-top: 0;
+            text-align: center;
+            border-bottom: var(--border-width) solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        /* Estilo Base dos Cards */
+        .neo-card {
+            border: var(--border-width) solid var(--border-color);
+            box-shadow: 6px 6px 0px var(--border-color);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Card Amarelo (Inserção de notas) */
+        .card-inputs {
+            background-color: var(--accent-yellow);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .input-group input {
+            padding: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-main);
+        }
+
+        .input-group input:focus {
+            outline: none;
+            background-color: white;
+        }
+
+        /* Botão */
+        .neo-btn {
+            background-color: var(--border-color);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            transition: all 0.1s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .neo-btn:hover {
+            background-color: #333;
+        }
+
+        .neo-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: none;
+        }
+
+        /* Card Rosa (Resultado) */
+        .card-result {
+            background-color: var(--accent-pink);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 0;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .result-text {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .result-message {
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 15px;
+            border: 2px dashed var(--border-color);
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        #status-badge {
+            font-size: 16px;
+            background: white;
+            padding: 8px 15px;
+            border: 2px solid black;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        @media (max-width: 500px) {
+            .result-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="window">
+        <h1>Calculadora UESB</h1>
+        
+        <!-- Card de Inserção de Dados -->
+        <div class="neo-card card-inputs">
+            <h3 style="margin-top: 0; font-size: 22px;">Insira suas notas</h3>
+            <div class="input-group">
+                <label for="nota1">Média da 1ª Unidade:</label>
+                <input type="number" id="nota1" placeholder="Ex: 8.5" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="nota2">Média da 2ª Unidade:</label>
+                <input type="number" id="nota2" placeholder="Ex: 7.0" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="nota3">Média da 3ª Unidade:</label>
+                <input type="number" id="nota3" placeholder="Ex: 9.0" step="0.1">
+            </div>
+            
+            <button class="neo-btn" onclick="calcular()">Calcular Prova Final</button>
+        </div>
+
+        <!-- Card de Resultados -->
+        <div class="neo-card card-result">
+            <div class="result-header">
+                <div>
+                    <h3 style="margin-top: 0; margin-bottom: 5px; font-size: 16px; color: #333;">Resultado Final</h3>
+                    <div class="result-text" id="resultado-media">Média Parcial: --</div>
+                </div>
+                <div>
+                    <div id="status-badge">Aguardando...</div>
+                </div>
+            </div>
+            <div class="result-message" id="resultado-mensagem">
+                Preencha as 3 unidades para ver o resultado.
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function calcular() {
+            // Pega os valores e converte para float
+            const n1 = parseFloat(document.getElementById('nota1').value.replace(',', '.'));
+            const n2 = parseFloat(document.getElementById('nota2').value.replace(',', '.'));
+            const n3 = parseFloat(document.getElementById('nota3').value.replace(',', '.'));
+            
+            const statusBadge = document.getElementById('status-badge');
+            const resultText = document.getElementById('resultado-media');
+            const resultMessage = document.getElementById('resultado-mensagem');
+
+            // Verifica se todas as notas foram preenchidas
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+                resultText.innerText = 'Média Parcial: --';
+                resultMessage.innerText = 'Erro: Por favor, insira valores numéricos válidos em todas as unidades.';
+                statusBadge.innerText = 'Erro';
+                statusBadge.style.backgroundColor = 'white';
+                return;
+            }
+
+            // Calcula a média
+            const media = (n1 + n2 + n3) / 3;
+            resultText.innerText = `Média Parcial: ${media.toFixed(1)}`;
+
+            // Lógica da Prova Final
+            if (media >= 7.0) {
+                resultMessage.innerText = "Você já está aprovado direto por média!";
+                statusBadge.innerText = 'Aprovado';
+                statusBadge.style.backgroundColor = '#a1dcb6'; // Verde
+            } else {
+                const nota_necessaria = (50 - (7 * media)) / 3;
+                
+                if (nota_necessaria > 9.9) {
+                    resultMessage.innerText = "Infelizmente você já reprovou! Não tem média de nota suficiente para fazer a prova final! (Mas converse com seu professor, vai que ele te dá uma chance!)";
+                    statusBadge.innerText = 'Reprovado';
+                    statusBadge.style.backgroundColor = '#ffb8f1'; // Rosa
+                } else if (nota_necessaria <= 0) {
+                    resultMessage.innerText = "Sua média já garante a aprovação.";
+                    statusBadge.innerText = 'Aprovado';
+                    statusBadge.style.backgroundColor = '#a1dcb6'; // Verde
+                } else {
+                    resultMessage.innerText = `Você precisa tirar: ${nota_necessaria.toFixed(1)}`;
+                    statusBadge.innerText = 'Prova Final';
+                    statusBadge.style.backgroundColor = '#f5c445'; // Amarelo
+                }
+            }
+        }
+    </script>
+</body>
+</html>
